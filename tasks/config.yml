@@ -1,0 +1,19 @@
+---
+- name: using template module
+  template:
+      src:  templates/index.j2
+      dest: /var/www/html/index.html
+  notify: restart service
+- name: flushing handler
+  meta: flush_handlers
+- name: starting firewall
+  firewalld:
+    permanent:  yes
+    immediate:  yes
+    service:  http
+    state:  enabled
+- name: reload firewall
+  service:
+      name: firewalld
+      state:  reloaded
+

@@ -1,0 +1,33 @@
+---
+- name: apache server configure 
+  hosts:  rhel
+  become: true
+  tasks:
+      - name: install httpd
+        yum:
+            name: httpd
+            state:  latest
+      - name: start
+        service:
+            name: httpd
+            state:  started
+            enabled:  true
+      - name: configure httpd
+        copy:
+            content:  "this is tag example"
+            dest: /var/www/html/index.html
+      - name: restart httpd
+        service:
+            name: httpd
+            state:  restarted
+      - name: firewalld configure
+        firewalld:
+            permanent:  yes
+            immediate:  yes
+            service:  http
+            state:  enabled
+      - name: reload firewalld
+        service:
+            name: firewalld
+            state:  reloaded
+            
